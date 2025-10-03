@@ -5,6 +5,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Yandex-Practicum/tracker/internal/spentcalories"
 )
 
 const (
@@ -48,7 +50,10 @@ func DayActionInfo(data string, weight, height float64) string {
 		return fmt.Sprintf("Ошибка: длительность должна быть больше нуля (%d)", walkDuration)
 	}
 	distance := (float64(walkSteps) * stepLength) / float64(mInKm)
-	calories := WalkingSpentCalories(walkSteps, weight, height, walkDuration)
+	calories, err := spentcalories.WalkingSpentCalories(walkSteps, weight, height, walkDuration)
+	if err != nil {
+		return fmt.Sprintf("Ошибка при получении данных из функции WalkingSpentCalories: %v", err)
+	}
 	return fmt.Sprintf(
 		"Количество шагов: %d.\nДистанция составила: %.2f км.\nВы сожгли: %.2f ккал.\n",
 		walkSteps, distance, calories)
